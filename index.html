@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Empire07 - Accueil</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <marquee behavior="scroll" direction="left">
+    <h2><center><strong>Bienvenue chez Empire07 – Votre style, notre passion 🥳💅🏼👗🧣👒</strong></center></h2>
+
+  </marquee>
+
+  <header>
+    <nav>
+      
+  <marquee behavior="scroll" direction="left"></marquee>
+      <a href="index.html">Accueil</a>
+      <a href="catalogue.html">🛍️ Catalogue</a>
+      <a href="panier.html">🛒 Panier</a>
+      <a href="remerciement.html">🥳 remerciement</a>
+      <a href="avis.html">💅🏼 avis</a>
+      <a href="contact.html">📱📲 contact</a>
+
+    </nav>
+  </header>
+
+  <section class="produits">
+    <section class="categories">
+      <h2>🧭 Catégories</h2>
+
+  <marquee behavior="scroll" direction="left"></marquee>
+       <h2><center><strong><a href="categories/robes.html"><button class="btn ARTCLE FEMME ">ARTCLE FEMME</button></a>
+        <a href="categories/accessoires.html"><button class="btn Accessoires FEMME">Accessoires FEMME </button></a>
+        <a href="categories/tshirts.html"><button class="btn ARTICLE HOMME">ARTICLE HOMME </button></a> 
+        <a href="categories/chaussures.html"><button class="btn chaussure">Chaussures FEMME & HOMME</button></a> </strong></center></h2>
+      
+ </marquee>
+      </div>
+    </section>
+
+    <section class="section">
+      <input type="text" id="recherche" placeholder="🔍 Rechercher un produit..." 
+             onkeyup="filtrerProduits()" 
+             style="margin-bottom:20px; padding:10px; width:80%; max-width:400px;">
+
+      <h2>Découvrez nos produits personnalisés : robes, accessoires, chaussures et plus encore.</h2>
+
+      <!-- Produits exemples avec noms détaillés -->
+      <div class="produit">
+        <h3>Robe Dentelle Élégante</h3>
+        <p>Prix : 25 000 CFA</p>
+      </div>
+      <div class="produit">
+        <h3>Robe Wax Traditionnelle</h3>
+        <p>Prix : 22 000 CFA</p>
+      </div>
+      <div class="produit">
+        <h3>T-shirt Lacoste Original</h3>
+        <p>Prix : 18 000 CFA</p>
+      </div>
+    </section>
+  </section>
+
+
+  <script>
+
+
+let panier = JSON.parse(localStorage.getItem('panier')) || [];
+
+// Fonction pour ajouter un produit au panier
+function ajouterAuPanier(nomProduit, prix) {
+  panier.push({ nom: nomProduit, prix: prix });
+  localStorage.setItem('panier', JSON.stringify(panier));
+  window.location.href = "panier.html";
+}
+
+// Gestion du formulaire de paiement
+const formPaiement = document.getElementById('paiementForm');
+formPaiement.addEventListener('submit', function(e){
+  e.preventDefault();
+  const paiementChoisi = document.querySelector('input[name="paiement"]:checked').value;
+  
+  // Enregistrer le mode de paiement dans chaque produit du panier
+  panier = panier.map(item => ({ ...item, modePaiement: paiementChoisi }));
+  localStorage.setItem('panier', JSON.stringify(panier));
+
+  // Aussi enregistrer globalement pour confirmation
+  localStorage.setItem('modePaiement', paiementChoisi);
+
+  window.location.href = "confirmation.html";
+});
+</script>
+
+
+
+
+
+
+   

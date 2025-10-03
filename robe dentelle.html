@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Robe Dentelle Élégante - Empire07</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header>
+    <h2>✨ Présentation du produit</h2>
+    <nav>
+      <a href="../index.html">Accueil</a>
+      <a href="../panier.html">🛒 Panier</a>
+    </nav>
+  </header>
+
+  <section class="section">
+    <div class="produit-detail">
+      <img src="../images/robe1.jpg" alt="Robe Dentelle Élégante" style="width:300px;border-radius:10px;">
+      <h2>Robe Dentelle Élégante</h2>
+      <p>
+        🌟 Une pièce unique qui allie <b>élégance et modernité</b>.  
+        Conçue avec des tissus de qualité supérieure, cette robe met en valeur la beauté et l’authenticité de la femme africaine.  
+        Parfaite pour les grandes occasions : mariages, cocktails et soirées spéciales.
+      </p>
+      <h3>Prix : 25 000 CFA</h3>
+      <button onclick="ajouterAuPanier('Robe Dentelle Élégante', 25000)">🛒 Ajouter au panier</button>
+    </div>
+  </section>
+
+  <script>
+    let panier = JSON.parse(localStorage.getItem('panier')) || [];
+
+    function ajouterAuPanier(nomProduit, prix) {
+      panier.push({ nom: nomProduit, prix: prix });
+      localStorage.setItem('panier', JSON.stringify(panier));
+      window.location.href = "../panier.html";
+    }
+  </script>
+</body>
+</html>

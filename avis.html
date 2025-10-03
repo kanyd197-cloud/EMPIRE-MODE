@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avis des Clients - Empire07</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h2>Empire07 – Avis des Clients</h2>
+    <nav>
+      <a href="index.html">Accueil</a> | 
+      <a href="catalogue.html">Catalogue</a> |
+      <a href="panier.html">🛒 Panier</a> |
+      <a href="avis.html">💬 Avis</a>
+    </nav>
+  </header>
+
+  <section class="section">
+    <h2>💬 Ce que disent nos clients</h2>
+    <div id="avis-liste" style="max-width:600px; margin:auto;"></div>
+  </section>
+
+  <script>
+    let avis = JSON.parse(localStorage.getItem("avisClients")) || [];
+
+    function afficherAvis() {
+      const liste = document.getElementById("avis-liste");
+      liste.innerHTML = "";
+
+      if (avis.length === 0) {
+        liste.innerHTML = "<p>Aucun avis pour le moment. Soyez le premier à laisser un commentaire !</p>";
+        return;
+      }
+
+      avis.forEach(a => {
+        let div = document.createElement("div");
+        div.style.border = "1px solid #ddd";
+        div.style.padding = "12px";
+        div.style.margin = "10px 0";
+        div.style.borderRadius = "10px";
+        div.style.background = "#f9f9f9";
+
+        // Générer les étoiles ⭐
+        let etoiles = "⭐".repeat(a.note);
+
+        // Affichage avec date et heure
+        div.innerHTML = `
+          <b>👤 ${a.prenom}</b> <small>(${a.dateHeure})</small><br>
+          📢 ${a.commentaire}<br>
+          ⭐ Note : ${etoiles}
+        `;
+        liste.appendChild(div);
+      });
+    }
+
+    afficherAvis();
+  </script>
+</body>
+</html>

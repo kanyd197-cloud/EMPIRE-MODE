@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Confirmation - Empire07</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="logo">Empire07</div>
+    <nav>
+      <a href="index.html">Accueil</a> | 
+      <a href="suivi.html">Suivi commande</a> |
+      <a href="panier.html">🛒 Panier</a>
+    </nav>
+  </header>
+
+  <section class="section">
+    <h2>🎉 Merci pour votre commande !</h2>
+    <p>Votre commande a bien été enregistrée. Nous vous contacterons pour la livraison et vous pourrez suivre son état ici :</p>
+    <a href="suivi.html"><button>Suivre ma commande</button></a>
+
+    <section class="confirmation" style="margin-top:30px;">
+      <h2>✅ Paiement reçu !</h2>
+      <p id="infoPaiement"></p>
+      
+     
+    </section>
+  </section>
+
+  <script>
+    // Récupérer le mode de paiement choisi depuis localStorage
+    const infoPaiement = document.getElementById('infoPaiement');
+    const paiement = localStorage.getItem('modePaiement');
+
+    if(paiement){
+      infoPaiement.textContent = "Mode de paiement : " + paiement;
+    
+      
+    }
+  </script>
+</body>
+</html>

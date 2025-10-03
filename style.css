@@ -1,0 +1,224 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #faf4fa;
+  color: #333;
+ 
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: url("images/cask.jpg") no-repeat center center fixed;
+  background-size: cover;
+  color: #66cddf;
+}
+
+
+
+header {
+  background: #000;
+  color: #0779e4;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 15px;
+  padding: 0;
+  margin: 0;
+}
+
+nav a {
+  color: rgb(133, 230, 8);
+  text-decoration: none;
+}
+
+.section {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.produit {
+  background: rgba(39, 92, 28, 0.671);
+  padding: 20px;
+  margin: 10px;
+  display: inline-block;
+  border-radius: 8px;
+  border: 1px solid #003d05;
+  width: 220px;
+}
+
+.produit img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+button {
+  background: rgb(121, 2, 95);
+  color: rgb(111, 168, 4);
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+input, textarea {
+  width: 90%;
+  max-width: 500px;
+  padding: 10px;
+  margin: 5px 0;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+ul#liste-panier li {
+  background: rgb(77, 184, 77);
+  padding: 10px;
+  margin: 10px auto;
+  border: 1px solid #681616;
+  max-width: 400px;
+  display: flex;
+  justify-content: space-between;
+}
+/* Style général des boutons */
+.btn {
+  padding: 15px 30px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  margin: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Couleurs par catégorie */
+.robe {
+  background-color: #d32f2f;
+}
+.accessoire {
+  background-color: #f57c00;
+}
+.tshirt {
+  background-color: #388e3c;
+}
+.chaussure {
+  background-color: #06d691;
+}
+
+/* Effet de survol */
+.btn:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}
+/* 🎨 Page de remerciement */
+.section {
+  animation: fadeIn 1s ease-in-out;
+}
+
+#recap-commande {
+  background: linear-gradient(135deg, #f3f3f3, #ffffff);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#recap-commande:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+#avis-form {
+  background: #fff;
+  border: 2px solid #eee;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+#avis-form input, 
+#avis-form textarea {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  transition: all 0.3s ease;
+}
+
+#avis-form input:focus, 
+#avis-form textarea:focus {
+  border-color: #ff4081;
+  box-shadow: 0 0 6px rgba(255,64,129,0.3);
+  outline: none;
+}
+
+#avis-liste div {
+  border-radius: 10px;
+  background: #fefefe;
+  border-left: 5px solid #ff4081;
+  padding: 12px;
+  margin-bottom: 12px;
+  animation: slideIn 0.6s ease;
+}
+
+/* Boutons */
+button {
+  background: linear-gradient(135deg, #610054, #e76902);
+  color: white;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+  background: linear-gradient(135deg, #f33a02, #ff4081);
+}
+
+
+/* Animations */
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+@keyframes slideIn {
+  from {transform: translateX(-20px); opacity: 0;}
+  to {transform: translateX(0); opacity: 1;}
+}
+.categorie-grid {
+  display: flex;
+  justify-content: center; /* Centre horizontalement */
+  align-items: center;     /* Centre verticalement si plusieurs lignes */
+  gap: 15px;               /* Espacement entre les boutons */
+  flex-wrap: wrap;         /* Permet de revenir à la ligne si l’écran est petit */
+  margin-top: 20px;
+}
+ /* Animation au survol */
+    .produit {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+    .produit:hover {
+      transform: scale(1.05) rotate(-1deg);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    /* Effet clic */
+    .produit:active {
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      transform: scale(0.98);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3) inset;
+      border-radius: 10px;
+      transition: background 0.3s ease;
+    }
+ 

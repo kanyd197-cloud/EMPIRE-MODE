@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Suivi de Commande - Empire07</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="logo">Empire07</div>
+  <nav><a href="index.html">Accueil</a></nav>
+</header>
+<section class="section">
+  <h2>Suivi de votre commande</h2>
+  <div id="infos"></div>
+</section>
+
+<script>
+function afficherSuivi() {
+  const commande = JSON.parse(localStorage.getItem("derniereCommande"));
+  const infos = document.getElementById("infos");
+
+  if (!commande) {
+    infos.innerHTML = "<p>Aucune commande trouvée.</p>";
+    return;
+  }
+
+  // Calcul total
+  let total = 0;
+  commande.produits.forEach(p => {
+    const prixMatch = p.match(/(\d+[\s]?\d*)\s*FCFA/);
+    if (prixMatch) {
+      total += parseInt(prixMatch[1].replace(/\s/g, ""));
+    }
+  });
+
+  // Construction HTML
+  let html = "<p><strong>Nom :</strong> " + commande.nom + "</p>";
+  html += "<p><strong>Téléphone :</strong> " + commande.telephone + "</p>";
+  html += "<p><strong>Adresse :</strong> " + commande.adresse + "</p>";
+  html += "<p><strong>Produits :</strong><br> " + commande.produits.join("<br>") + "</p>";
+  html += "<p><strong>Total :</strong> " + total.toLocaleString() + " FCFA</p>";
+  html += "<p><strong>Statut :</strong> <span id='statut'>" + commande.statut + "</span></p>";
+
+  infos.innerHTML = html;
+
+  // Mise à jour du statut simulée
+  setTimeout(() => {
+    document.getElementById("statut").textContent = "Expédiée 🚚";
+  }, 5000);
+  setTimeout(() => {
+    document.getElementById("statut").textContent = "Livrée ✅";
+  }, 10000);
+}
+afficherSuivi();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Merci pour votre commande - Empire07</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+     <marquee behavior="scroll" direction="left">
+    <h2><center><strong>Votre commande a bien été enregistrée ✅ </strong></center></h2>
+    <h2><center></strong>Toute l’équipe de Empire07 vous remercie et vous souhaite une excellente expérience shopping 💞</center></h2>
+  </marquee>
+
+
+  <section class="section" style="text-align:center;">
+    <h2>🙏 Merci pour votre confiance !</h2>
+    <!-- 🛍️ Récap commande -->
+    <h1>🧾 Détails de votre commande</h1>
+    <div id="recap-commande" style="text-align:left; max-width:600px; margin:auto; border:1px solid #ddd; padding:15px; border-radius:10px; background:#f9f9f9;"></div>
+
+    <!-- 💬 Avis -->
+    <h3 style="margin-top:30px;">✨ Donnez votre avis</h3>
+    <form id="avis-form" style="max-width:300px; margin:auto;">
+      <label>Votre prénom :</label><br>
+      <input type="text" id="prenom" required style="width:80%;padding:8px;"><br><br>
+
+      <label>Votre commentaire :</label><br>
+      <textarea id="commentaire" required style="width:80%;padding:8px;"></textarea><br><br>
+
+      <button type="submit">📩 Envoyer</button>
+    </form>
+
+    <!-- ... reste du code inchangé ... -->
+
+<h3>💬 Avis des clients</h3>
+<div id="avis-liste" style="margin-top:10px;"></div>
+
+<!-- Nouveau bouton pour vider les avis -->
+<button id="vider-avis" style="margin-top:10px; background:red; color:white; padding:8px; border:none; border-radius:5px;">
+  🗑️ Vider les avis
+</button>
+
+<a href="index.html"><button style="margin-top:10px;">⬅ Retour à l’accueil</button></a>
+
+<!-- ... après le div avis-liste ... -->
+
+<!-- Bouton pour retirer les remerciements -->
+<button id="vider-remerciements" style="margin-top:10px; background:orange; color:white; padding:8px; border:none; border-radius:5px;">
+  ✨ Vider les remerciements
+</button>
+
+<script>
+  
+  
+  
+  // Fonction pour afficher les avis (inchangée)
+  function afficherAvis() {
+    const liste = document.getElementById("avis-liste");
+    liste.innerHTML = "";
+    avis.forEach(a => {
+      let div = document.createElement("div");
+      div.style.border = "1px solid #ddd";
+      div.style.padding = "10px";
+      div.style.margin = "10px 0";
+      div.style.background = "#fff";
+      div.innerHTML = `
+        <p><b>${a.prenom}</b> (${a.date}) :</p>
+        <p>📝 ${a.commentaire}</p>
+        <h2 class="remerciement" style="color:green;">💖 Merci pour votre retour !</h2>
+      `;
+      liste.appendChild(div);
+    });
+  }
+
+  // Bouton pour vider uniquement les remerciements
+  document.getElementById("vider-remerciements").onclick = function() {
+    const remerciements = document.querySelectorAll(".remerciement");
+    remerciements.forEach(r => r.remove());
+    alert("✨ Les remerciements ont été supprimés !");
+  }
+
+  afficherAvis();
+</script>
+
+
+</script>
+
+</body>
+</html>
